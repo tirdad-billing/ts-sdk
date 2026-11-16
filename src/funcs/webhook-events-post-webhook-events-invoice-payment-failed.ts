@@ -24,19 +24,17 @@ import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
 /**
- * Schedule update billing period
+ * invoice.payment.failed
  *
  * @remarks
- * Use when you need to trigger a billing-period update workflow (e.g. to recalculate or sync billing windows).
+ * Fired when a payment of an invoice does not succeed. `reason` is `payment_method_unavailable`, `provider_error` or `declined`; `is_auto_charge_attempt` is true when Flexprice charged the saved payment method. Doc-only for parsing.
  */
-export function scheduledTasksScheduleUpdateBillingPeriod(
+export function webhookEventsPostWebhookEventsInvoicePaymentFailed(
   client: TirdadCore,
-  _request: models.ScheduleUpdateBillingPeriodRequest,
   options?: RequestOptions,
 ): APIPromise<
   Result<
-    models.ScheduleUpdateBillingPeriodResponse,
-    | models.ErrorsErrorResponse
+    models.WebhookDtoInvoicePaymentFailedWebhookPayload,
     | TirdadError
     | ResponseValidationError
     | ConnectionError
@@ -49,20 +47,17 @@ export function scheduledTasksScheduleUpdateBillingPeriod(
 > {
   return new APIPromise($do(
     client,
-    _request,
     options,
   ));
 }
 
 async function $do(
   client: TirdadCore,
-  _request: models.ScheduleUpdateBillingPeriodRequest,
   options?: RequestOptions,
 ): Promise<
   [
     Result<
-      models.ScheduleUpdateBillingPeriodResponse,
-      | models.ErrorsErrorResponse
+      models.WebhookDtoInvoicePaymentFailedWebhookPayload,
       | TirdadError
       | ResponseValidationError
       | ConnectionError
@@ -75,10 +70,9 @@ async function $do(
     APICall,
   ]
 > {
-  const path = pathToFunc("/tasks/scheduled/schedule-update-billing-period")();
+  const path = pathToFunc("/webhook-events/invoice.payment.failed")();
 
   const headers = new Headers(compactMap({
-    "Content-Type": "application/json",
     Accept: "application/json",
   }));
 
@@ -89,7 +83,7 @@ async function $do(
   const context = {
     options: client._options,
     baseURL: options?.serverURL ?? client._baseURL ?? "",
-    operationID: "scheduleUpdateBillingPeriod",
+    operationID: "post_/webhook-events/invoice.payment.failed",
     oAuth2Scopes: null,
 
     resolvedSecurity: requestSecurity,
@@ -127,13 +121,8 @@ async function $do(
   }
   const response = doResult.value;
 
-  const responseFields = {
-    HttpMeta: { Response: response, Request: req },
-  };
-
   const [result] = await M.match<
-    models.ScheduleUpdateBillingPeriodResponse,
-    | models.ErrorsErrorResponse
+    models.WebhookDtoInvoicePaymentFailedWebhookPayload,
     | TirdadError
     | ResponseValidationError
     | ConnectionError
@@ -143,12 +132,13 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.json(200, models.ScheduleUpdateBillingPeriodResponse$inboundSchema),
-    M.jsonErr(400, models.ErrorsErrorResponse$inboundSchema),
-    M.jsonErr(500, models.ErrorsErrorResponse$inboundSchema),
+    M.json(
+      200,
+      models.WebhookDtoInvoicePaymentFailedWebhookPayload$inboundSchema,
+    ),
     M.fail("4XX"),
     M.fail("5XX"),
-  )(response, req, { extraFields: responseFields });
+  )(response, req);
   if (!result.ok) {
     return [result, { status: "complete", request: req, response }];
   }
