@@ -1,6 +1,6 @@
 {
   "name": "@tirdad/sdk",
-  "version": "2.1.50",
+  "version": "2.1.51",
   "author": "Tirdad",
   "engines": {
     "node": ">=18"
