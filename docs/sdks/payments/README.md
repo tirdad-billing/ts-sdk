@@ -100,11 +100,10 @@ const tirdad = new Tirdad({
 
 async function run() {
   const result = await tirdad.payments.createPayment({
-    amount: "883.46",
-    currency: "CFP Franc",
+    currency: "Uganda Shilling",
     destinationId: "<id>",
     destinationType: "CUSTOMER",
-    paymentMethodType: "OFFLINE",
+    paymentMethodType: "CREDITS",
   });
 
   console.log(result);
@@ -129,11 +128,10 @@ const tirdad = new TirdadCore({
 
 async function run() {
   const res = await paymentsCreatePayment(tirdad, {
-    amount: "883.46",
-    currency: "CFP Franc",
+    currency: "Uganda Shilling",
     destinationId: "<id>",
     destinationType: "CUSTOMER",
-    paymentMethodType: "OFFLINE",
+    paymentMethodType: "CREDITS",
   });
   if (res.ok) {
     const { value: result } = res;
