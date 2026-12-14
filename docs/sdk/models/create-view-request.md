@@ -8,7 +8,7 @@ import { CreateViewRequest } from "@tirdad/sdk/sdk/models";
 let value: CreateViewRequest = {
   definition: {
     metrics: [
-      "invoice_total",
+      "total_receivables",
     ],
     shape: "breakdown",
   },

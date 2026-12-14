@@ -5,11 +5,11 @@
 ```typescript
 import { ListTasksStatus } from "@tirdad/sdk/sdk/models";
 
-let value: ListTasksStatus = "archived";
+let value: ListTasksStatus = "suppressed";
 ```
 
 ## Values
 
 ```typescript
-"published" | "deleted" | "archived"
+"published" | "deleted" | "archived" | "suppressed"
 ```

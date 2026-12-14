@@ -7,7 +7,7 @@ import { AnalyticsViewDefinition } from "@tirdad/sdk/sdk/models";
 
 let value: AnalyticsViewDefinition = {
   metrics: [
-    "arpu",
+    "credit_topups",
   ],
   shape: "breakdown",
 };
