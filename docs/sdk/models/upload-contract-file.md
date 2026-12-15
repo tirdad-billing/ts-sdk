@@ -1,9 +1,9 @@
-# FileT
+# UploadContractFile
 
 ## Example Usage
 
 ```typescript
-import { FileT } from "@tirdad/sdk/sdk/models";
+import { UploadContractFile } from "@tirdad/sdk/sdk/models";
 
 // No examples available for this model
 ```
