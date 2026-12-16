@@ -111,7 +111,7 @@ const tirdad = new Tirdad({
 
 async function run() {
   const result = await tirdad.scheduledTasks.createScheduledTask({
-    entityType: "revenue_facts",
+    entityType: "usage_analytics",
     interval: "weekly",
   });
 
@@ -137,7 +137,7 @@ const tirdad = new TirdadCore({
 
 async function run() {
   const res = await scheduledTasksCreateScheduledTask(tirdad, {
-    entityType: "revenue_facts",
+    entityType: "usage_analytics",
     interval: "weekly",
   });
   if (res.ok) {

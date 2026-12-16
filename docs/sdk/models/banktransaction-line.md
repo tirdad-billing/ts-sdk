@@ -1,11 +1,11 @@
-# BankTransactionSplitLine
+# BanktransactionLine
 
 ## Example Usage
 
 ```typescript
-import { BankTransactionSplitLine } from "@tirdad/sdk/sdk/models";
+import { BanktransactionLine } from "@tirdad/sdk/sdk/models";
 
-let value: BankTransactionSplitLine = {
+let value: BanktransactionLine = {
   invoiceId: "<id>",
 };
 ```
